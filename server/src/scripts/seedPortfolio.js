@@ -1,0 +1,20 @@
+import 'dotenv/config';
+import mongoose from 'mongoose';
+import Project from '../models/Project.js';
+import Experience from '../models/Experience.js';
+if (!process.env.MONGO_URI) throw new Error('Set MONGO_URI first');
+await mongoose.connect(process.env.MONGO_URI);
+const projects = [
+ { title:'Industrial Monitoring Platform', slug:'industrial-monitoring-platform', tagline:'A simulation-led dashboard for monitoring industrial assets and surfacing process anomalies.', description:'A challenge project focused on representing pumps, tanks, valves, sensors and process flows. The work emphasizes validation, anomaly detection, simulation visibility and traceable outputs. Update this case study with the final implemented scope and verified evaluation results.', category:'Backend Systems', techStack:['Python','Streamlit','Pandas','NumPy'], githubUrl:'https://github.com/Anurag28-03', imageUrl:'https://placehold.co/1200x700/111827/818cf8?text=Industrial+Monitoring', featured:true, order:1 },
+ { title:'NIMS Hospital Management System', slug:'nims-hospital-management-system', tagline:'A role-based hospital workflow application for appointments and patient operations.', description:'A full-stack hospital management application developed during an internship project. Modules include role-based authentication, appointment scheduling, patient management and billing workflows.', category:'Full-Stack', techStack:['MongoDB','Express','React','Node.js'], githubUrl:'https://github.com/Anurag28-03/NIMS-full-stack-application', imageUrl:'https://placehold.co/1200x700/111827/34d399?text=Hospital+Management', featured:true, order:2 },
+ { title:'Skin Cancer Detection System', slug:'skin-cancer-detection-system', tagline:'A deep-learning application with a Flask interface for image-based classification.', description:'A CNN-based skin image classification project with a Flask upload and prediction flow. The application preprocesses image input and returns a model prediction. Add verified evaluation metrics from your actual experiment before publication.', category:'AI & ML', techStack:['Python','TensorFlow','Flask','OpenCV'], githubUrl:'https://github.com/Anurag28-03/Skin-Cancer-detection', imageUrl:'https://placehold.co/1200x700/111827/c4b5fd?text=Skin+Cancer+Detection', featured:true, order:3 },
+ { title:'Face Recognition Attendance System', slug:'face-recognition-attendance-system', tagline:'A computer-vision attendance project using face recognition and data storage.', description:'An academic project using OpenCV face recognition with an LBPH-based approach and attendance records stored for later retrieval.', category:'AI & ML', techStack:['Python','OpenCV','NumPy','MySQL'], githubUrl:'https://github.com/Anurag28-03/Face-Recognition-System', imageUrl:'https://placehold.co/1200x700/111827/818cf8?text=Face+Recognition', featured:false, order:4 }
+];
+for (const project of projects) await Project.updateOne({ slug: project.slug }, { $setOnInsert: project }, { upsert:true });
+const experience = [
+ { role:'Software Engineering Intern', organization:'Satyam Venture Engineering Services (Satven)', type:'Work', duration:'Nov 2025 – Jan 2026', location:'Secunderabad, India', highlights:['Explored Python-based data analysis using Pandas, NumPy and visualization tools.','Studied foundational machine-learning algorithms and practical use cases.','Built familiarity with backend development concepts and Flask / Django workflows.'] },
+ { role:'Master of Computer Applications', organization:'University College of Engineering, Osmania University', type:'Education', duration:'2023 – 2025', location:'Hyderabad, India', highlights:['Completed postgraduate study in computer applications in 2025.','Strengthened foundations in programming, databases and software engineering.'] }
+];
+for (const item of experience) await Experience.updateOne({ role:item.role, organization:item.organization }, { $setOnInsert:item }, { upsert:true });
+console.log('Portfolio seed complete. Existing records were preserved.');
+await mongoose.disconnect();
